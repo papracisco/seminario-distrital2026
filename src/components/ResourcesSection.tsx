@@ -1,5 +1,5 @@
 import React from 'react';
-import { Compass, Lock } from 'lucide-react';
+import { Compass, Lock, Backpack, Download, Eye, FileText, MapPin, ShieldCheck } from 'lucide-react';
 
 export const ResourcesSection: React.FC = () => {
   return (
@@ -19,45 +19,106 @@ export const ResourcesSection: React.FC = () => {
           </p>
         </div>
 
-        {/* Contenedor relativo con bloqueo visual y privacidad total (sin textos preliminares en el DOM) */}
-        <div className="relative mb-12">
-          {/* Grid esqueleto decorativo puramente visual */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 filter blur-sm opacity-50 pointer-events-none select-none">
-            {[1, 2, 3].map((item) => (
-              <div
-                key={item}
-                className="bg-[#F8FAFC] rounded-2xl p-6 sm:p-7 border border-slate-200/80 shadow-xs flex flex-col justify-between"
-              >
-                <div>
-                  <div className="w-12 h-12 rounded-xl bg-slate-200/70 mb-4 animate-pulse" />
-                  <div className="h-6 w-3/4 bg-slate-200/70 rounded-md mb-4 animate-pulse" />
-                  <div className="h-14 w-full bg-slate-200/60 rounded-xl mb-3 animate-pulse" />
-                  <div className="h-14 w-full bg-slate-200/60 rounded-xl mb-3 animate-pulse" />
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
+          
+          {/* Tarjeta 1: Guía de Equipaje (HABILITADA) */}
+          <div className="bg-[#F8FAFC] rounded-2xl p-6 sm:p-7 border border-slate-200/90 shadow-sm hover:shadow-md transition-all flex flex-col justify-between relative overflow-hidden group">
+            <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-[#0284C7] via-[#D91B5C] to-[#F5A623]" />
+            
+            <div>
+              <div className="flex items-center justify-between mb-5">
+                <div className="w-12 h-12 rounded-xl bg-[#0284C7]/10 text-[#0284C7] flex items-center justify-center">
+                  <Backpack className="w-6 h-6" />
                 </div>
-                <div className="h-4 w-1/2 bg-slate-200/50 rounded mt-4 animate-pulse" />
+                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200/80 font-bold text-xs">
+                  <FileText className="w-3.5 h-3.5" />
+                  PDF Disponible
+                </span>
               </div>
-            ))}
+
+              <h3 className="font-['Open_Sans'] font-extrabold text-xl text-[#1B365D] mb-2.5">
+                Guía de Equipaje Oficial
+              </h3>
+              <p className="text-slate-600 text-sm leading-relaxed mb-6">
+                El checklist definitivo para el clima de montaña: ropa de abrigo, documentos, electrónicos, cuidado personal y artículos esenciales para el Seminario.
+              </p>
+            </div>
+
+            <div className="flex flex-col sm:flex-row gap-2.5 pt-4 border-t border-slate-200/70">
+              <a
+                href="/guia-equipaje.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-white hover:bg-slate-50 text-[#1B365D] border border-slate-200 font-bold text-xs sm:text-sm transition-colors"
+              >
+                <Eye className="w-4 h-4 text-[#0284C7]" />
+                <span>Ver Guía</span>
+              </a>
+              <a
+                href="/guia-equipaje.pdf"
+                download="Guia-Equipaje-Seminario-Distrital-2026.pdf"
+                className="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[#1B365D] hover:bg-[#1B365D]/90 text-white font-bold text-xs sm:text-sm transition-colors shadow-xs"
+              >
+                <Download className="w-4 h-4" />
+                <span>Descargar</span>
+              </a>
+            </div>
           </div>
 
-          {/* Capa superior centrada glassmorphism sin cortes de texto */}
-          <div className="absolute inset-0 flex flex-col items-center justify-center z-20 p-4">
-            <div className="bg-white/90 backdrop-blur-md border border-slate-200/80 shadow-2xl rounded-2xl p-8 max-w-lg overflow-visible leading-relaxed text-center mx-4 relative">
-              <div className="absolute -inset-1 bg-gradient-to-r from-[#0284C7]/15 via-[#F5A623]/15 to-[#D91B5C]/15 rounded-2xl blur-lg animate-pulse pointer-events-none" />
-
-              <div className="relative z-10">
-                <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#0284C7]/10 text-[#0284C7] border border-[#0284C7]/20 font-bold text-xs uppercase tracking-wider mb-4 shadow-xs animate-pulse">
-                  <Lock className="w-3.5 h-3.5 text-[#0284C7]" />
-                  <span>REVELACIÓN PRÓXIMAMENTE</span>
+          {/* Tarjeta 2: Traslados y Rutas (PRÓXIMAMENTE) */}
+          <div className="bg-[#F8FAFC] rounded-2xl p-6 sm:p-7 border border-slate-200/80 shadow-xs flex flex-col justify-between relative overflow-hidden">
+            <div className="opacity-55 select-none">
+              <div className="flex items-center justify-between mb-5">
+                <div className="w-12 h-12 rounded-xl bg-slate-200/70 text-slate-500 flex items-center justify-center">
+                  <MapPin className="w-6 h-6" />
                 </div>
-                <h3 className="font-['Open_Sans'] font-extrabold text-xl sm:text-2xl text-[#1B365D] mb-3">
-                  Guías & Material de Viaje
-                </h3>
-                <p className="text-slate-600 text-sm sm:text-base leading-relaxed">
-                  Próximamente revelaremos la guía completa de recomendaciones climáticas, traslados, normativas distritales y material descargable para delegaciones.
-                </p>
+                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-200/70 text-slate-600 font-bold text-xs">
+                  <Lock className="w-3 h-3" />
+                  Próximamente
+                </span>
+              </div>
+              <h3 className="font-['Open_Sans'] font-extrabold text-xl text-[#1B365D] mb-2.5">
+                Rutas, Accesos y Traslados
+              </h3>
+              <p className="text-slate-600 text-sm leading-relaxed mb-6">
+                Indicaciones de llegada desde Maracay y Caracas, puntos de encuentro distritales y logística de transporte para delegaciones.
+              </p>
+            </div>
+            <div className="pt-4 border-t border-slate-200/70">
+              <div className="w-full py-2.5 px-4 rounded-xl bg-slate-100 text-slate-400 font-bold text-xs sm:text-sm text-center flex items-center justify-center gap-2 select-none">
+                <Lock className="w-3.5 h-3.5" />
+                <span>Disponible muy pronto</span>
               </div>
             </div>
           </div>
+
+          {/* Tarjeta 3: Normativas Distritales (PRÓXIMAMENTE) */}
+          <div className="bg-[#F8FAFC] rounded-2xl p-6 sm:p-7 border border-slate-200/80 shadow-xs flex flex-col justify-between relative overflow-hidden">
+            <div className="opacity-55 select-none">
+              <div className="flex items-center justify-between mb-5">
+                <div className="w-12 h-12 rounded-xl bg-slate-200/70 text-slate-500 flex items-center justify-center">
+                  <ShieldCheck className="w-6 h-6" />
+                </div>
+                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-200/70 text-slate-600 font-bold text-xs">
+                  <Lock className="w-3 h-3" />
+                  Próximamente
+                </span>
+              </div>
+              <h3 className="font-['Open_Sans'] font-extrabold text-xl text-[#1B365D] mb-2.5">
+                Normativas y Convivencia
+              </h3>
+              <p className="text-slate-600 text-sm leading-relaxed mb-6">
+                Reglamento interno del evento, horarios de actividades, protocolos de seguridad y pautas de participación en la sede.
+              </p>
+            </div>
+            <div className="pt-4 border-t border-slate-200/70">
+              <div className="w-full py-2.5 px-4 rounded-xl bg-slate-100 text-slate-400 font-bold text-xs sm:text-sm text-center flex items-center justify-center gap-2 select-none">
+                <Lock className="w-3.5 h-3.5" />
+                <span>Disponible muy pronto</span>
+              </div>
+            </div>
+          </div>
+
         </div>
 
       </div>
