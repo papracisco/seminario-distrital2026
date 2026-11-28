@@ -8,18 +8,58 @@ import {
   Instagram, 
   Mail, 
   User, 
-  ExternalLink,
   CalendarCheck,
-  Lock
+  ArrowUpRight
 } from 'lucide-react';
-import { SPEAKERS_DATA } from '../data/eventData';
 import { Speaker } from '../types';
+
+const REAL_SPEAKERS_DATA: Speaker[] = [
+  {
+    id: 'johnatan-teran',
+    name: 'Johnatan Terán',
+    role: 'Facilitador de Aprendizaje & Especialista en Formación de Equipos',
+    organization: 'Rotary Caracas · LinkPeople',
+    tag: 'Liderazgo & Equipos',
+    color: '#0284C7',
+    topic: 'Formación de Equipos de Alto Impacto y Liderazgo Aplicado',
+    bio: 'Economista, socio activo de Rotary Caracas, Founder de LinkPeople y Co-founder de Intervend. Especialista en facilitación de aprendizaje experiencial y desarrollo estratégico de equipos.',
+    photoUrl: '/ponente-johnatan.jpg',
+    socials: {
+      instagram: 'https://www.instagram.com/johnatanteran/',
+    },
+  },
+  {
+    id: 'katty-kanzler',
+    name: 'Katty Kanzler Tehn',
+    role: 'Creadora Digital & Embajadora Cultural',
+    organization: 'Colonia Tovar · @kattykanzler',
+    tag: 'Cultura & Identidad',
+    color: '#D91B5C',
+    topic: 'Identidad, Tradiciones de la Colonia Tovar y Comunicación Creativa',
+    bio: 'Creadora de contenido digital dedicada a difundir la historia, cultura y tradiciones de la Colonia Tovar, celebrando la identidad venezolana a través de la música, el humor y la cercanía comunitaria.',
+    photoUrl: '/ponente-katty.jpg',
+    socials: {
+      instagram: 'https://www.instagram.com/kattykanzler/',
+    },
+  },
+  {
+    id: 'norys-celis',
+    name: 'Norys Celis',
+    role: 'Lic. en Terapia Física · Técnico en Rescate y Emergencias',
+    organization: 'Instructora de Primeros Auxilios y Atención Prehospitalaria',
+    tag: 'Salud & Prevención',
+    color: '#00875A',
+    topic: 'Primeros Auxilios, Gestión de Riesgos y Respuesta ante Emergencias',
+    bio: 'Norys Josefina Celis González es Licenciada en Terapia Física y Técnico en Rescate y Emergencias Prehospitalarias. Cuenta con 30 años de trayectoria en voluntariado prehospitalario y 25 años de experiencia docente desde el ámbito comunitario hasta la educación superior.',
+    photoUrl: '/ponente-noris.jpg',
+  },
+];
 
 interface SpeakersSectionProps {
   speakers?: Speaker[];
 }
 
-export const SpeakersSection: React.FC<SpeakersSectionProps> = ({ speakers = SPEAKERS_DATA }) => {
+export const SpeakersSection: React.FC<SpeakersSectionProps> = ({ speakers = REAL_SPEAKERS_DATA }) => {
   const [selectedSpeaker, setSelectedSpeaker] = useState<Speaker | null>(null);
 
   const closeModal = () => setSelectedSpeaker(null);
@@ -28,7 +68,7 @@ export const SpeakersSection: React.FC<SpeakersSectionProps> = ({ speakers = SPE
     <section id="ponentes" className="py-20 sm:py-28 bg-white border-t border-slate-100">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
-        {/* Encabezado oficial con badge (fiel a la referencia visual) */}
+        {/* Encabezado oficial con badge */}
         <div className="text-center max-w-3xl mx-auto mb-14">
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#00875A]/10 text-[#00875A] font-bold text-xs uppercase tracking-wider mb-4">
             <Mic className="w-3.5 h-3.5" />
@@ -42,83 +82,79 @@ export const SpeakersSection: React.FC<SpeakersSectionProps> = ({ speakers = SPE
           </p>
         </div>
 
-        {/* Contenedor relativo con contenido bloqueado con blur y overlay Próximamente */}
-        <div className="relative">
-          {/* Grid de tarjetas interactivas de ponentes con efecto blur y deshabilitado */}
-          <div className="select-none pointer-events-none filter blur-sm opacity-40">
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
-              {speakers.map((sp) => (
-                <div
-                  key={sp.id}
-                  className="bg-[#F8FAFC] rounded-2xl p-6 sm:p-8 border border-slate-200/80 shadow-xs flex flex-col justify-between"
-                >
-                  <div>
-                    {/* Cabecera de la tarjeta: Badge temático + Icono de marcador de libro */}
-                    <div className="flex items-center justify-between mb-4">
-                      <span
-                        className="text-[11px] font-bold px-3 py-1 rounded-full text-white uppercase tracking-wider shadow-xs"
-                        style={{ backgroundColor: sp.color }}
-                      >
-                        {sp.tag}
-                      </span>
-                      <Bookmark className="w-5 h-5 text-slate-400" />
-                    </div>
+        {/* Grid de tarjetas interactivas de ponentes */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
+          {speakers.map((sp) => (
+            <div
+              key={sp.id}
+              onClick={() => setSelectedSpeaker(sp)}
+              className="bg-[#F8FAFC] rounded-2xl p-6 sm:p-8 border border-slate-200/80 shadow-xs hover:shadow-lg hover:border-slate-300/90 transition-all flex flex-col justify-between cursor-pointer group"
+            >
+              <div>
+                {/* Cabecera de la tarjeta: Badge temático + Icono */}
+                <div className="flex items-center justify-between mb-5">
+                  <span
+                    className="text-[11px] font-bold px-3 py-1 rounded-full text-white uppercase tracking-wider shadow-xs"
+                    style={{ backgroundColor: sp.color }}
+                  >
+                    {sp.tag}
+                  </span>
+                  <Bookmark className="w-5 h-5 text-slate-400 group-hover:text-[#1B365D] transition-colors" />
+                </div>
 
-                    {/* Nombre del Ponente */}
-                    <h3 className="font-['Open_Sans'] font-extrabold text-xl text-[#1B365D] mb-1">
+                {/* Avatar + Nombre y Organización */}
+                <div className="flex items-center gap-4 mb-5">
+                  <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl overflow-hidden border-2 border-white shadow-sm shrink-0 bg-slate-200">
+                    {sp.photoUrl ? (
+                      <img
+                        src={sp.photoUrl}
+                        alt={sp.name}
+                        className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-300"
+                        loading="lazy"
+                      />
+                    ) : (
+                      <div className="w-full h-full flex items-center justify-center text-slate-500">
+                        <User className="w-8 h-8" />
+                      </div>
+                    )}
+                  </div>
+
+                  <div>
+                    <h3 className="font-['Open_Sans'] font-extrabold text-xl text-[#1B365D] leading-tight group-hover:text-[#0284C7] transition-colors">
                       {sp.name}
                     </h3>
-
-                    {/* Subtítulo / Organización */}
-                    <p className="text-xs font-bold text-slate-500 uppercase tracking-wider mb-4">
+                    <p className="text-xs font-bold text-slate-500 uppercase tracking-wider mt-1 leading-snug">
                       {sp.organization || sp.role}
                     </p>
-
-                    {/* Contenedor Eje Temático */}
-                    <div className="p-4 rounded-xl bg-white border border-slate-200/70 mb-4">
-                      <span className="text-[11px] font-bold text-[#1B365D] block mb-1">
-                        Eje Temático:
-                      </span>
-                      <p className="text-sm text-slate-700 font-medium leading-relaxed">
-                        {sp.topic}
-                      </p>
-                    </div>
-                  </div>
-
-                  {/* Pie de la tarjeta */}
-                  <div>
-                    <div className="pt-4 border-t border-slate-200/60 flex items-center justify-between text-xs text-slate-500">
-                      <div className="flex items-center gap-2">
-                        <Sparkles className="w-4 h-4 text-[#F5A623] shrink-0" />
-                        <span className="truncate">Sesiones interactivas con certificación distrital</span>
-                      </div>
-                    </div>
                   </div>
                 </div>
-              ))}
-            </div>
-          </div>
 
-          {/* Superposición Glassmorphism Próximamente */}
-          <div className="absolute inset-0 flex flex-col items-center justify-center z-20 p-4">
-            <div className="bg-white/85 backdrop-blur-md border border-slate-200/80 shadow-2xl rounded-2xl p-6 md:p-8 text-center max-w-md mx-4 relative overflow-hidden">
-              {/* Pulso de luz animado sutil en el fondo de la tarjeta */}
-              <div className="absolute -inset-1 bg-gradient-to-r from-[#00875A]/10 via-[#F5A623]/15 to-[#1B365D]/10 rounded-2xl blur-lg animate-pulse pointer-events-none" />
-
-              <div className="relative z-10">
-                <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#00875A]/10 text-[#00875A] border border-[#00875A]/20 font-bold text-xs uppercase tracking-wider mb-4 shadow-xs animate-pulse">
-                  <Lock className="w-3.5 h-3.5 text-[#00875A]" />
-                  <span>REVELACIÓN PRÓXIMAMENTE</span>
+                {/* Contenedor Eje Temático */}
+                <div className="p-4 rounded-xl bg-white border border-slate-200/70 mb-4">
+                  <span className="text-[11px] font-bold text-[#1B365D] block mb-1">
+                    Eje Temático:
+                  </span>
+                  <p className="text-sm text-slate-700 font-medium leading-relaxed">
+                    {sp.topic}
+                  </p>
                 </div>
-                <h3 className="font-['Open_Sans'] font-extrabold text-xl sm:text-2xl text-[#1B365D] mb-2">
-                  Facilitadores y Líderes
-                </h3>
-                <p className="text-slate-600 text-sm sm:text-base leading-relaxed">
-                  Próximamente revelaremos a los facilitadores y líderes invitados
-                </p>
+              </div>
+
+              {/* Pie de la tarjeta */}
+              <div>
+                <div className="pt-4 border-t border-slate-200/60 flex items-center justify-between text-xs text-slate-500">
+                  <div className="flex items-center gap-2 truncate">
+                    <Sparkles className="w-4 h-4 text-[#F5A623] shrink-0" />
+                    <span className="truncate">Ver perfil y trayectoria</span>
+                  </div>
+                  <span className="inline-flex items-center gap-1 font-bold text-[#1B365D] group-hover:translate-x-0.5 transition-transform shrink-0">
+                    Detalles
+                    <ArrowUpRight className="w-3.5 h-3.5" />
+                  </span>
+                </div>
               </div>
             </div>
-          </div>
+          ))}
         </div>
 
       </div>
@@ -137,7 +173,7 @@ export const SpeakersSection: React.FC<SpeakersSectionProps> = ({ speakers = SPE
             <button
               type="button"
               onClick={closeModal}
-              className="absolute top-5 right-5 text-slate-400 hover:text-slate-800 p-2 rounded-full hover:bg-slate-100 transition-colors focus:outline-none"
+              className="absolute top-5 right-5 text-slate-400 hover:text-slate-800 p-2 rounded-full hover:bg-slate-100 transition-colors focus:outline-none cursor-pointer"
               aria-label="Cerrar modal de ponente"
             >
               <X className="w-5 h-5" />
@@ -145,16 +181,16 @@ export const SpeakersSection: React.FC<SpeakersSectionProps> = ({ speakers = SPE
 
             <div className="grid grid-cols-1 md:grid-cols-12 gap-6 sm:gap-8 items-start pt-2">
               
-              {/* LADO IZQUIERDO: FOTO GRANDE DEL PONENTE (PLACEHOLDER MODERNO) */}
+              {/* LADO IZQUIERDO: FOTO GRANDE DEL PONENTE */}
               <div className="md:col-span-5 flex flex-col items-center">
-                <div className="relative w-44 h-44 sm:w-52 sm:h-52 rounded-2xl bg-gradient-to-b from-slate-100 to-slate-200 border-2 border-dashed border-slate-300 flex flex-col items-center justify-center shadow-inner overflow-hidden group">
+                <div className="relative w-44 h-44 sm:w-52 sm:h-52 rounded-2xl bg-slate-100 border border-slate-200 flex flex-col items-center justify-center shadow-sm overflow-hidden">
                   {selectedSpeaker.photoUrl ? (
                     <img 
                       src={selectedSpeaker.photoUrl} 
                       alt={selectedSpeaker.name} 
                       width={208}
                       height={208}
-                      className="w-full h-full object-cover aspect-square"
+                      className="w-full h-full object-cover object-top aspect-square"
                       loading="lazy"
                       decoding="async"
                     />
@@ -166,56 +202,56 @@ export const SpeakersSection: React.FC<SpeakersSectionProps> = ({ speakers = SPE
                       <span className="text-[11px] font-bold text-slate-500 uppercase tracking-wider">
                         Foto del Ponente
                       </span>
-                      <span className="text-[10px] text-slate-400">
-                        Placeholder Oficial
-                      </span>
                     </div>
                   )}
 
                   {/* Badge de color temático en la esquina de la foto */}
                   <div 
-                    className="absolute top-2 right-2 w-3.5 h-3.5 rounded-full border-2 border-white shadow-xs"
+                    className="absolute top-2.5 right-2.5 w-3.5 h-3.5 rounded-full border-2 border-white shadow-xs"
                     style={{ backgroundColor: selectedSpeaker.color }}
                   />
                 </div>
 
                 {/* Redes Sociales en el lado izquierdo */}
-                <div className="flex items-center gap-3 mt-4">
-                  {selectedSpeaker.socials?.linkedin && (
-                    <a
-                      href={selectedSpeaker.socials.linkedin}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="p-2.5 rounded-full bg-slate-100 hover:bg-[#0077B5] hover:text-white text-slate-600 transition-colors shadow-xs"
-                      title="LinkedIn del Ponente"
-                      aria-label="LinkedIn"
-                    >
-                      <Linkedin className="w-4 h-4" />
-                    </a>
-                  )}
-                  {selectedSpeaker.socials?.instagram && (
-                    <a
-                      href={selectedSpeaker.socials.instagram}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="p-2.5 rounded-full bg-slate-100 hover:bg-[#E1306C] hover:text-white text-slate-600 transition-colors shadow-xs"
-                      title="Instagram del Ponente"
-                      aria-label="Instagram"
-                    >
-                      <Instagram className="w-4 h-4" />
-                    </a>
-                  )}
-                  {selectedSpeaker.socials?.email && (
-                    <a
-                      href={`mailto:${selectedSpeaker.socials.email}`}
-                      className="p-2.5 rounded-full bg-slate-100 hover:bg-[#1B365D] hover:text-white text-slate-600 transition-colors shadow-xs"
-                      title="Correo institucional"
-                      aria-label="Correo"
-                    >
-                      <Mail className="w-4 h-4" />
-                    </a>
-                  )}
-                </div>
+                {selectedSpeaker.socials && (
+                  <div className="flex items-center gap-3 mt-4">
+                    {selectedSpeaker.socials.linkedin && (
+                      <a
+                        href={selectedSpeaker.socials.linkedin}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="p-2.5 rounded-full bg-slate-100 hover:bg-[#0077B5] hover:text-white text-slate-600 transition-colors shadow-xs"
+                        title="LinkedIn del Ponente"
+                        aria-label="LinkedIn"
+                      >
+                        <Linkedin className="w-4 h-4" />
+                      </a>
+                    )}
+                    {selectedSpeaker.socials.instagram && (
+                      <a
+                        href={selectedSpeaker.socials.instagram}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-slate-100 hover:bg-[#E1306C] hover:text-white text-slate-700 font-bold text-xs transition-colors shadow-xs"
+                        title="Instagram del Ponente"
+                        aria-label="Instagram"
+                      >
+                        <Instagram className="w-4 h-4" />
+                        <span>Instagram</span>
+                      </a>
+                    )}
+                    {selectedSpeaker.socials.email && (
+                      <a
+                        href={`mailto:${selectedSpeaker.socials.email}`}
+                        className="p-2.5 rounded-full bg-slate-100 hover:bg-[#1B365D] hover:text-white text-slate-600 transition-colors shadow-xs"
+                        title="Correo institucional"
+                        aria-label="Correo"
+                      >
+                        <Mail className="w-4 h-4" />
+                      </a>
+                    )}
+                  </div>
+                )}
               </div>
 
               {/* LADO DERECHO: DATOS, TEMA, BIOGRAFÍA Y DETALLES */}
@@ -299,3 +335,5 @@ export const SpeakersSection: React.FC<SpeakersSectionProps> = ({ speakers = SPE
     </section>
   );
 };
+
+export default SpeakersSection;
