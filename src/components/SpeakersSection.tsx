@@ -18,12 +18,12 @@ const REAL_SPEAKERS_DATA: Speaker[] = [
     id: 'johnatan-teran',
     name: 'Johnatan Terán',
     role: 'Facilitador de Aprendizaje & Especialista en Formación de Equipos',
-    organization: 'Rotary Caracas · LinkPeople',
+    organization: 'Rotary Caracas',
     tag: 'Liderazgo & Equipos',
     color: '#0284C7',
     topic: 'Formación de Equipos de Alto Impacto y Liderazgo Aplicado',
     bio: 'Economista, socio activo de Rotary Caracas, Founder de LinkPeople y Co-founder de Intervend. Especialista en facilitación de aprendizaje experiencial y desarrollo estratégico de equipos.',
-    photoUrl: '/ponente-johnatan.jpg',
+    photoUrl: '/ponente-johnatan.jpeg',
     socials: {
       instagram: 'https://www.instagram.com/johnatanteran/',
     },
@@ -37,7 +37,7 @@ const REAL_SPEAKERS_DATA: Speaker[] = [
     color: '#D91B5C',
     topic: 'Identidad, Tradiciones de la Colonia Tovar y Comunicación Creativa',
     bio: 'Creadora de contenido digital dedicada a difundir la historia, cultura y tradiciones de la Colonia Tovar, celebrando la identidad venezolana a través de la música, el humor y la cercanía comunitaria.',
-    photoUrl: '/ponente-katty.jpg',
+    photoUrl: '/ponente-katty.jpeg',
     socials: {
       instagram: 'https://www.instagram.com/kattykanzler/',
     },
@@ -51,7 +51,7 @@ const REAL_SPEAKERS_DATA: Speaker[] = [
     color: '#00875A',
     topic: 'Primeros Auxilios, Gestión de Riesgos y Respuesta ante Emergencias',
     bio: 'Norys Josefina Celis González es Licenciada en Terapia Física y Técnico en Rescate y Emergencias Prehospitalarias. Cuenta con 30 años de trayectoria en voluntariado prehospitalario y 25 años de experiencia docente desde el ámbito comunitario hasta la educación superior.',
-    photoUrl: '/ponente-noris.jpg',
+    photoUrl: '/ponente-noris.jpeg',
   },
 ];
 
